@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#02122F" />
+  <title>Saprudin: Portofolio Fotografi, Videografi &amp; Footage</title>
+  <meta name="description" content="Portofolio visual Saprudin: kumpulan karya fotografi, videografi, rekaman, dan footage pilihan." />
+  <meta name="author" content="Saprudin" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2302122F'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%233DFFA2' font-family='system-ui,sans-serif' font-weight='800' font-size='34'%3ES%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    /* Pre-paint theme apply & fast loading-screen dismissal (matches saprudin-v2) */
+    (function () {
+      try {
+        var saved = localStorage.getItem('sahrudin_photo_theme');
+        if (saved === 'dark') document.documentElement.classList.add('dark-mode');
+      } catch (e) {}
+      function dismiss() {
+        var el = document.getElementById('loadingScreen');
+        if (!el || el.classList.contains('loaded')) return;
+        el.classList.add('loaded');
+        setTimeout(function () { if (el.parentNode) el.remove(); }, 420);
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', function () { setTimeout(dismiss, 360); });
+      } else {
+        setTimeout(dismiss, 360);
+      }
+      setTimeout(dismiss, 900);
+    })();
+  </script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a href="#main" class="skip-link visually-hidden">Lewati ke konten utama</a>
+
+  <!-- Pre-paint Loading Screen -->
+  <div class="loading-screen" id="loadingScreen" aria-hidden="true">
+    <div class="loader-content">
+      <div class="loader-name-big">
+        <span>S</span><span>a</span><span>p</span><span>r</span><span>u</span><span>d</span><span>i</span><span>n</span><span class="ld-dot">.</span>
+      </div>
+      <div class="loader-bottom">
+        <div class="loader-messages">
+          <p class="loader-msg">Menyiapkan ruang pamer visual...</p>
+          <p class="loader-msg">Mengatur cahaya &amp; komposisi</p>
+          <p class="loader-msg">Memuat galeri foto &amp; footage</p>
+          <p class="loader-msg">Hampir siap...</p>
+        </div>
+        <div class="loader-dots"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Frosted Fog Wipe Intro ("Wipe the glass", matches saprudin-v2) -->
+  <div class="intro intro--frost" id="frostIntro" role="dialog" aria-modal="true" aria-label="Selamat datang">
+    <canvas id="frostCanvas" class="intro-frost" aria-hidden="true"></canvas>
+    <div class="intro-stage" id="introStage">
+      <p class="intro-name">Saprudin</p>
+      <p class="intro-hint">Usap kabut kaca dengan kursor</p>
+    </div>
+    <span class="intro-line" aria-hidden="true"><span id="introProgressFill"></span></span>
+    <button type="button" class="intro-enter" id="introSkipBtn">Lewati</button>
+  </div>
+
+  <!-- Reading Progress Bar -->
+  <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+
+  <!-- Falling Frost / Ambient Particle Canvas -->
+  <canvas id="winterSnow" aria-hidden="true"></canvas>
+
+  <!-- Morphing Navbar (full width at top -> floating centered pill on scroll) -->
+  <header class="navbar" id="navbar">
+    <div class="container">
+      <div class="nav-wrapper">
+        <a class="nav-logo" href="#home" aria-label="Beranda Saprudin">
+          <span class="logo-badge" aria-hidden="true">S</span>
+          <span class="logo-text">Saprudin<span class="logo-dot">.</span></span>
+        </a>
+
+        <nav class="nav-menu" id="navMenu" aria-label="Navigasi utama">
+          <a href="#home" class="nav-link active">Beranda</a>
+          <a href="#tentang" class="nav-link">Tentang</a>
+          <a href="#pendekatan" class="nav-link">Pendekatan</a>
+          <a href="#karya" class="nav-link">Karya</a>
+          <a href="#kontak" class="nav-link">Kontak</a>
+        </nav>
+
+        <div class="nav-right">
+          <button class="theme-toggle" id="themeToggle" type="button" aria-label="Ganti tema terang/gelap" title="Ganti tema">
+            <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41-1.41" />
+            </svg>
+          </button>
+
+          <a class="nav-cta" href="https://instagram.com/username_instagram" target="_blank" rel="noopener noreferrer">
+            Instagram <span aria-hidden="true">↗</span>
+          </a>
+
+          <button class="hamburger" id="hamburger" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="navMenu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-blob hero-blob-1"></div>
+        <div class="hero-blob hero-blob-2"></div>
+        <div class="hero-blob hero-blob-3"></div>
+        <div class="hero-grid-overlay"></div>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy" data-reveal="rise">
+          <div class="hero-badge">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Portofolio Visual · Fotografi &amp; Videografi</span>
+          </div>
+
+          <h1 class="hero-title">
+            Halo, saya <span class="title-aurora">Saprudin.</span>
+          </h1>
+
+          <p class="hero-typed-line" aria-live="polite">
+            <span class="typed-prefix">Fokus pada </span>
+            <span id="typedText" class="typed-text"></span><span class="typed-caret" aria-hidden="true">|</span>
+          </p>
+
+          <p class="hero-lead">
+            Dokumentasi <strong>fotografi</strong>, <strong>videografi</strong>, serta kumpulan <strong>rekaman &amp; footage YouTube</strong> pilihan, mulai dari momen <em>wedding</em>, <em>event</em>, wisuda, hingga arsip visual sinematik.
+          </p>
+
+          <div class="hero-chips">
+            <span>Fotografi</span>
+            <span>Videografi</span>
+            <span>Footage YouTube</span>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#karya" class="btn btn-primary" id="heroCtaProjects">
+              Lihat Karya Visual <span aria-hidden="true">→</span>
+            </a>
+            <a href="#kontak" class="btn btn-ghost" id="heroCtaContact">
+              Hubungi Saya
+            </a>
+          </div>
+
+          <p class="hero-hint">
+            Tip: klik atau arahkan kursor ke bola kristal di samping untuk mengayunkannya.
+          </p>
+        </div>
+
+        <!-- Interactive Snow Globe Showcase (matches saprudin-v2) -->
+        <div class="hero-visual" data-reveal="zoom">
+          <button type="button" class="snow-globe" id="snowGlobe" aria-label="Bola kristal interaktif Saprudin, klik untuk menggoyangkan salju">
+            <span class="globe-float-badge badge-top">
+              <span class="badge-dot" aria-hidden="true"></span> <span id="heroWorkCount">6 Karya</span>
+            </span>
+            <span class="globe-float-badge badge-bottom">
+              Foto · Video · Footage
+            </span>
+
+            <span class="globe-body">
+              <span class="globe-sphere">
+                <span class="globe-glass">
+                  <canvas id="globeSnow" aria-hidden="true"></canvas>
+                  <span class="globe-aurora" aria-hidden="true"></span>
+                  <span class="globe-scene">
+                    <span class="globe-avatar">
+                      <span class="globe-monogram">S</span>
+                    </span>
+                    <span class="globe-name">Saprudin</span>
+                    <span class="globe-role">Fotografer &amp; Videografer</span>
+                    <span class="globe-handle">@username_instagram</span>
+                  </span>
+                  <span class="globe-gloss" aria-hidden="true"></span>
+                  <span class="globe-ground" aria-hidden="true"></span>
+                </span>
+              </span>
+              <span class="globe-base" aria-hidden="true">
+                <span class="globe-plaque">SAPRUDIN · VISUAL</span>
+              </span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- About / Tentang Section -->
+    <section id="tentang" class="section">
+      <div class="container">
+        <div class="section-head" data-reveal="rise">
+          <span class="section-tag">Tentang</span>
+          <h2>Bercerita lewat cahaya, bingkai, dan gerak</h2>
+          <p class="section-sub">
+            Setiap foto dan potongan rekaman punya cerita. Portofolio ini merangkum dokumentasi visual yang telah saya abadikan, mulai dari potret, momen acara, hingga footage video.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bcard glass-card" data-reveal="left">
+            <h3>Profil Singkat</h3>
+            <ul class="timeline">
+              <li>
+                <b>Fotografi Dokumentasi &amp; Potret</b>
+                <span>Menangkap detail ekspresi, suasana, dan komposisi alami di setiap momen.</span>
+              </li>
+              <li>
+                <b>Videografi &amp; Storytelling</b>
+                <span>Merekam rangkaian visual dinamis lengkap dengan alur cerita yang rapi.</span>
+              </li>
+              <li>
+                <b>Arsip Footage &amp; YouTube</b>
+                <span>Menghimpun rekaman mentah maupun video jadi langsung dari kanal YouTube pilihan.</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="bcard glass-card" data-reveal="rise">
+            <h3>Ringkasan Galeri</h3>
+            <div class="stat-grid">
+              <div class="stat-box">
+                <strong id="statFoto">2</strong>
+                <span>Koleksi Foto</span>
+              </div>
+              <div class="stat-box">
+                <strong id="statVideo">2</strong>
+                <span>Karya Video</span>
+              </div>
+              <div class="stat-box">
+                <strong id="statFootage">2</strong>
+                <span>Footage YT</span>
+              </div>
+            </div>
+            <blockquote class="bquote">
+              "Cahaya yang tepat tidak sekadar memperjelas gambar, tetapi menghidupkan kembali rasa dari sebuah momen."
+            </blockquote>
+          </article>
+
+          <article class="bcard glass-card" data-reveal="right">
+            <h3>Identitas &amp; Format</h3>
+            <dl class="meta-list">
+              <div><dt>Brand</dt><dd>Saprudin</dd></div>
+              <div><dt>Fokus</dt><dd>Foto · Video · Footage</dd></div>
+              <div><dt>Sumber Video</dt><dd>YouTube &amp; Lokal</dd></div>
+              <div><dt>Instagram</dt><dd>@username_instagram</dd></div>
+              <div><dt>Status</dt><dd>Terbuka untuk proyek</dd></div>
+            </dl>
+          </article>
+
+          <article class="bcard glass-card bcard-wide" data-reveal="rise">
+            <h3>Gear &amp; Alur Kerja Visual</h3>
+            <div class="skill-grid">
+              <div>
+                <h4>Fotografi</h4>
+                <div class="chips"><span>Wedding</span><span>Event &amp; Corporate</span><span>Wisuda / Angkatan</span><span>Potret</span></div>
+              </div>
+              <div>
+                <h4>Videografi &amp; Footage</h4>
+                <div class="chips"><span>Highlight Event</span><span>Cinematic B-Roll</span><span>Behind the Scenes</span><span>YouTube Footage</span></div>
+              </div>
+              <div>
+                <h4>Editing &amp; Grading</h4>
+                <div class="chips"><span>Lightroom</span><span>Photoshop</span><span>Premiere Pro</span><span>CapCut</span></div>
+              </div>
+              <div>
+                <h4>Perangkat &amp; Format</h4>
+                <div class="chips"><span>Kamera &amp; Lensa</span><span>Gimbal / Stabilizer</span><span>Lighting</span><span>Embed YouTube</span></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pendekatan Section (3 pillars matching saprudin-v2) -->
+    <section id="pendekatan" class="section section-alt">
+      <div class="container">
+        <div class="section-head" data-reveal="rise">
+          <span class="section-tag">Pendekatan</span>
+          <h2>3 Pilar Proses Kreatif</h2>
+          <p class="section-sub">
+            Dari gagasan sederhana hingga karya foto, video, dan footage yang siap dinikmati di berbagai layar.
+          </p>
+        </div>
+
+        <div class="journey-track" data-reveal="rise">
+          <div class="journey-line" aria-hidden="true"></div>
+
+          <article class="journey-stop glass-card">
+            <div class="journey-pin" aria-hidden="true">01</div>
+            <h3>Konsep &amp; Pencarian Cahaya</h3>
+            <p>Menentukan arah visual, sudut pengambilan terbaik, serta waktu pencahayaan yang sesuai dengan karakter subjek dan lokasi.</p>
+            <span class="journey-chip">Pra-Produksi</span>
+          </article>
+
+          <article class="journey-stop glass-card">
+            <div class="journey-pin" aria-hidden="true">02</div>
+            <h3>Pemotretan &amp; Perekaman</h3>
+            <p>Menjaga keseimbangan komposisi foto serta kestabilan gerak kamera agar setiap potongan footage bernilai dan mudah dirangkai.</p>
+            <span class="journey-chip">Produksi Lapangan</span>
+          </article>
+
+          <article class="journey-stop glass-card">
+            <div class="journey-pin" aria-hidden="true">03</div>
+            <h3>Kurasi &amp; Color Grading</h3>
+            <p>Menyeleksi bidikan terbaik, menyelaraskan warna, lalu menerbitkan hasil akhir dalam galeri foto maupun tautan YouTube yang rapi.</p>
+            <span class="journey-chip">Pasca-Produksi</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Karya / Gallery Section -->
+    <section id="karya" class="section">
+      <div class="container">
+        <div class="section-head" data-reveal="rise">
+          <span class="section-tag">Galeri Karya</span>
+          <h2>Koleksi foto, video &amp; footage</h2>
+          <p class="section-sub">
+            Pilih kategori untuk menyaring karya. Klik kartu untuk melihat foto ukuran penuh atau memutar video/footage YouTube langsung di halaman ini.
+          </p>
+        </div>
+
+        <div class="filter-toolbar" data-reveal="rise">
+          <div class="filter-bar" role="group" aria-label="Filter kategori karya" id="filterBar">
+            <button class="filter-btn active" data-filter="all" type="button" aria-pressed="true">Semua (6)</button>
+            <button class="filter-btn" data-filter="foto" type="button" aria-pressed="false">Foto (2)</button>
+            <button class="filter-btn" data-filter="video" type="button" aria-pressed="false">Video (2)</button>
+            <button class="filter-btn" data-filter="footage" type="button" aria-pressed="false">Footage (2)</button>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="openAddBtn" hidden>+ Tambah Karya / YouTube</button>
+        </div>
+        <p id="filter-status" class="visually-hidden" aria-live="polite"></p>
+
+        <div class="projects-grid" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- Contact Section (Instagram, WhatsApp, Email) -->
+    <section id="kontak" class="section section-alt contact-section">
+      <div class="container">
+        <div class="section-head" data-reveal="rise">
+          <span class="section-tag">Kontak</span>
+          <h2>Mari berkarya bersama</h2>
+          <p class="section-sub">
+            Ingin bekerja sama untuk dokumentasi foto, produksi video, atau menggunakan footage? Hubungi saya melalui salah satu kanal di bawah ini.
+          </p>
+        </div>
+
+        <div class="contact-layout">
+          <div class="contact-info" data-reveal="left">
+            <div class="avail-pill">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              Tersedia untuk kolaborasi foto, video &amp; footage
+            </div>
+
+            <div class="contact-cards">
+              <a class="ct glass-card" href="https://instagram.com/username_instagram" target="_blank" rel="noopener noreferrer">
+                <i aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" /></svg>
+                </i>
+                <div>
+                  <b>Instagram</b>
+                  <span>@username_instagram</span>
+                </div>
+              </a>
+
+              <a class="ct glass-card" href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer">
+                <i aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" /></svg>
+                </i>
+                <div>
+                  <b>WhatsApp</b>
+                  <span>+62 812-3456-7890</span>
+                </div>
+              </a>
+
+              <a class="ct glass-card" href="mailto:saprudin@email.com">
+                <i aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg>
+                </i>
+                <div>
+                  <b>Email</b>
+                  <span>saprudin@email.com</span>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <form class="contact-form glass-card" id="contactForm" data-reveal="right">
+            <h3>Kirim Draf Pesan</h3>
+            <p class="form-note">Pesan akan disalin ke clipboard agar mudah Anda kirim lewat Instagram, WhatsApp, atau Email.</p>
+            <label>
+              <span>Nama</span>
+              <input type="text" name="name" autocomplete="name" required placeholder="Nama Anda" />
+            </label>
+            <label>
+              <span>Kebutuhan / Pesan</span>
+              <textarea name="message" rows="3" required placeholder="Ceritakan kebutuhan foto, video, atau footage Anda..."></textarea>
+            </label>
+            <button type="submit" class="btn btn-primary" id="submitBtn">Salin Pesan</button>
+            <p id="formFeedback" class="form-feedback" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <footer class="site-footer">
+          © <span id="year">2026</span> <strong>Saprudin</strong> · Portofolio Fotografi, Videografi &amp; Footage.
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- Scroll to Top Floating Button -->
+  <button type="button" class="scroll-top-btn" id="scrollTopBtn" aria-label="Kembali ke atas" title="Kembali ke atas">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15" />
+    </svg>
+  </button>
+
+  <!-- Interactive Lightbox Dialog (Foto / Video / YouTube Footage) -->
+  <dialog id="preview-dialog" class="preview-dialog" aria-labelledby="preview-title">
+    <div class="preview-dialog__header">
+      <div class="preview-dialog__info">
+        <div class="preview-dialog__title-row">
+          <h2 id="preview-title" class="preview-dialog__title">Pratinjau Karya</h2>
+          <span id="preview-category" class="preview-lock-badge">Foto</span>
+        </div>
+        <span id="preview-meta" class="preview-dialog__url"></span>
+      </div>
+      <div class="preview-dialog__actions">
+        <a id="preview-external" class="btn btn-ghost btn-sm" href="#" target="_blank" rel="noopener noreferrer" hidden>Buka Asli ↗</a>
+        <form method="dialog">
+          <button type="submit" class="btn btn-primary btn-sm" autofocus>Tutup ✕</button>
+        </form>
+      </div>
+    </div>
+    <div class="preview-dialog__body lightbox-body">
+      <div id="lightbox-stage" class="lightbox-stage"></div>
+    </div>
+    <div class="preview-dialog__footer">
+      <p id="preview-desc"></p>
+      <div id="preview-tools" class="lightbox-tools" hidden></div>
+    </div>
+  </dialog>
+
+  <!-- Add Portfolio Item Dialog (supports Photo URL or YouTube Link) -->
+  <dialog id="add-item-dialog" class="preview-dialog add-dialog" aria-labelledby="add-dialog-title">
+    <div class="preview-dialog__header">
+      <div class="preview-dialog__info">
+        <h2 id="add-dialog-title" class="preview-dialog__title">Tambah Karya ke Galeri</h2>
+        <span class="preview-dialog__url">Disimpan di browser ini (localStorage), cocok untuk uji cepat &amp; tautan YouTube</span>
+      </div>
+      <form method="dialog">
+        <button type="submit" class="btn btn-ghost btn-sm">Batal ✕</button>
+      </form>
+    </div>
+    <form id="addItemForm" class="add-form">
+      <label>
+        <span>Kategori</span>
+        <select name="category" id="addCategory" required>
+          <option value="footage">Footage (YouTube)</option>
+          <option value="video">Video (YouTube / MP4)</option>
+          <option value="foto">Foto (URL Gambar)</option>
+        </select>
+      </label>
+      <label>
+        <span>Judul Karya</span>
+        <input type="text" name="title" required placeholder="Contoh: Golden Hour Sungai Barito" />
+      </label>
+      <label>
+        <span id="addUrlLabel">Link YouTube</span>
+        <input type="url" name="url" id="addUrlInput" required placeholder="https://www.youtube.com/watch?v=..." />
+      </label>
+      <label>
+        <span>Lokasi · Tahun · Durasi</span>
+        <input type="text" name="meta" placeholder="Contoh: Banjarmasin · 2026 · 1 hari shoot, 2 hari editing" />
+      </label>
+      <label>
+        <span>Alat / Software (pisahkan koma)</span>
+        <input type="text" name="tools" placeholder="Contoh: Sony A7, Gimbal, Lightroom, Premiere Pro" />
+      </label>
+      <label>
+        <span>Deskripsi</span>
+        <textarea name="description" rows="2" placeholder="Cerita singkat tentang foto, video, atau footage ini..."></textarea>
+      </label>
+      <p id="addFormError" class="form-error" role="alert"></p>
+      <div class="add-form__actions">
+        <button type="submit" class="btn btn-primary">Simpan ke Galeri</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
