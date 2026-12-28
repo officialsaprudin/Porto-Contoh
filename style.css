@@ -1620,66 +1620,90 @@ html:not(.dark-mode) .ct::after {
   z-index: 1;
 }
 
-.globe-caption {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 4px;
-  max-width: 340px;
+.globe-frame {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, 440px);
+  padding: 26px 18px 44px;
 }
 
-.globe-caption-name {
-  margin: 0;
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 1.32rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--text);
-}
-
-.globe-caption-role {
-  margin: 0;
-  font-size: 0.92rem;
-  color: var(--text-muted);
-}
-
-.globe-caption-handle {
-  margin: 2px 0 8px;
-  padding: 3px 12px;
-  border-radius: var(--radius-pill);
-  font-size: 0.78rem;
-  font-weight: 600;
-  background: var(--surface);
-  border: 1px solid var(--border-accent);
-  color: #007A4D;
-}
-html.dark-mode .globe-caption-handle {
-  background: rgba(46, 242, 224, 0.12);
-  border-color: rgba(46, 242, 224, 0.3);
-  color: var(--au-teal);
-}
-
-.globe-meta-row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-}
-
-.globe-meta-pill {
+.globe-orbit-badge {
+  position: absolute;
+  z-index: 6;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 13px;
+  padding: 7px 14px;
   border-radius: var(--radius-pill);
   font-size: 0.78rem;
   font-weight: 600;
   background: var(--surface);
   color: var(--text);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-accent);
+  box-shadow: var(--shadow-md);
   white-space: nowrap;
+  animation: orbitFloat 5.5s ease-in-out infinite;
+}
+
+.badge-handle {
+  top: 28px;
+  left: 4px;
+  color: #007A4D;
+  animation-delay: -0.8s;
+}
+html.dark-mode .badge-handle {
+  color: var(--au-teal);
+  border-color: rgba(46, 242, 224, 0.32);
+}
+
+.badge-count {
+  top: 64px;
+  right: 4px;
+  animation-delay: -2.1s;
+}
+
+.badge-format {
+  bottom: 92px;
+  left: 2px;
+  animation-delay: -1.4s;
+}
+
+.badge-identity {
+  bottom: 8px;
+  right: 8px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  padding: 9px 15px;
+  border-radius: 16px;
+  animation-delay: -3.2s;
+}
+.badge-identity strong {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.94rem;
+  line-height: 1.15;
+  color: var(--text);
+}
+.badge-identity span {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+@keyframes orbitFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@media (max-width: 560px) {
+  .globe-frame {
+    padding: 44px 8px 54px;
+  }
+  .badge-handle { top: 4px; left: 6px; font-size: 0.72rem; }
+  .badge-count { top: 40px; right: 6px; font-size: 0.72rem; }
+  .badge-format { bottom: 68px; left: 6px; font-size: 0.72rem; }
+  .badge-identity { bottom: 2px; right: 6px; }
 }
 
 .journey-pin {
