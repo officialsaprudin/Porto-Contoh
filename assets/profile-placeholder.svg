@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a2540"/>
+      <stop offset="55%" stop-color="#143a5a"/>
+      <stop offset="100%" stop-color="#063d3b"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="38%" r="48%">
+      <stop offset="0%" stop-color="#3DFFA2" stop-opacity="0.34"/>
+      <stop offset="60%" stop-color="#2EF2E0" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#02122F" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <rect width="600" height="600" fill="url(#halo)"/>
+  <circle cx="300" cy="285" r="158" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="2"/>
+  <circle cx="300" cy="285" r="128" fill="none" stroke="rgba(61,255,162,0.35)" stroke-width="2.5" stroke-dasharray="10 8"/>
+  <circle cx="300" cy="235" r="56" fill="rgba(255,255,255,0.9)" opacity="0.92"/>
+  <path d="M196 392c14-56 54-88 104-88s90 32 104 88" fill="rgba(255,255,255,0.9)" opacity="0.92"/>
+  <rect x="195" y="452" width="210" height="36" rx="18" fill="rgba(2,18,47,0.68)" stroke="rgba(61,255,162,0.45)" stroke-width="1.5"/>
+  <text x="300" y="476" text-anchor="middle" fill="#3DFFA2" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" letter-spacing="2">GANTI FOTO ANDA</text>
+</svg>
