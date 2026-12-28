@@ -834,4 +834,137 @@
   // 12. Dynamic copyright year
   const yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = String(Math.max(2026, new Date().getFullYear()));
+
+  // 13. Interactive Staggered Reveal Indices
+  const staggerGroups = document.querySelectorAll('.bento-grid, .journey-track, .projects-grid, .contact-cards');
+  staggerGroups.forEach((group) => {
+    Array.from(group.children).forEach((child, idx) => {
+      child.style.setProperty('--stagger-i', String(idx % 6));
+    });
+  });
+
+  // 14. Interactive 3D Tilt + Cursor Spotlight (pointer devices only)
+  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (!prefersReducedMotion && canHover) {
+    const tiltSelector = '.bcard, .journey-stop, .pcard, .ct';
+    let activeCard = null;
+
+    const resetCard = (card) => {
+      if (!card) return;
+      card.classList.remove('is-tilting');
+      card.style.removeProperty('--rx');
+      card.style.removeProperty('--ry');
+    };
+
+    document.addEventListener('pointermove', (e) => {
+      const card = e.target.closest(tiltSelector);
+      if (card !== activeCard) {
+        resetCard(activeCard);
+        activeCard = card;
+      }
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      const px = (e.clientX - rect.left) / rect.width;
+      const py = (e.clientY - rect.top) / rect.height;
+      card.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
+      card.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
+      card.style.setProperty('--rx', `${((0.5 - py) * 7).toFixed(2)}deg`);
+      card.style.setProperty('--ry', `${((px - 0.5) * 7).toFixed(2)}deg`);
+      card.classList.add('is-tilting');
+    }, { passive: true });
+
+    document.addEventListener('pointerleave', () => {
+      resetCard(activeCard);
+      activeCard = null;
+    });
+
+    // 15. Subtle Magnetic Pull on Primary Controls
+    document.querySelectorAll('.btn, .nav-cta, .theme-toggle, .scroll-top-btn').forEach((el) => {
+      el.addEventListener('pointermove', (e) => {
+        const rect = el.getBoundingClientRect();
+        const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 8;
+        const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 6;
+        el.style.setProperty('--mag-x', `${dx.toFixed(1)}px`);
+        el.style.setProperty('--mag-y', `${dy.toFixed(1)}px`);
+      }, { passive: true });
+      el.addEventListener('pointerleave', () => {
+        el.style.setProperty('--mag-x', '0px');
+        el.style.setProperty('--mag-y', '0px');
+      });
+    });
+  }
+
+  // 16. Scroll-Linked Parallax (Hero blobs + Snow Globe) & Pinned Section (#pendekatan)
+  const heroBlobs = Array.from(document.querySelectorAll('.hero-blob'));
+  const heroVisual = document.querySelector('.hero-visual');
+  const pinWrapper = document.getElementById('pinWrapper');
+  const pinStops = Array.from(document.querySelectorAll('#pinTrack .journey-stop'));
+  const pinProgressFill = document.getElementById('pinProgressFill');
+  const pinStepLabel = document.getElementById('pinStepLabel');
+
+  const updateScrollFX = () => {
+    const y = window.scrollY || document.documentElement.scrollTop;
+
+    if (!prefersReducedMotion) {
+      if (y < window.innerHeight * 1.4) {
+        heroBlobs.forEach((blob, idx) => {
+          const speed = (idx + 1) * 0.08;
+          blob.style.translate = `0 ${(y * speed).toFixed(1)}px`;
+        });
+        if (heroVisual) {
+          heroVisual.style.translate = `0 ${(y * -0.05).toFixed(1)}px`;
+        }
+      }
+    }
+
+    if (pinWrapper && pinStops.length > 0) {
+      const rect = pinWrapper.getBoundingClientRect();
+      const scrollable = Math.max(1, pinWrapper.offsetHeight - window.innerHeight);
+      const isDesktopPin = window.innerWidth > 960 && !prefersReducedMotion;
+
+      if (isDesktopPin) {
+        const progress = Math.min(1, Math.max(0, -rect.top / scrollable));
+        const activeIdx = Math.min(pinStops.length - 1, Math.floor(progress * pinStops.length));
+
+        if (pinProgressFill) {
+          pinProgressFill.style.setProperty('--pin-progress', Math.max(0.08, progress).toFixed(3));
+        }
+        if (pinStepLabel) {
+          pinStepLabel.textContent = `Langkah 0${activeIdx + 1} / 0${pinStops.length}`;
+        }
+        pinStops.forEach((stop, idx) => {
+          stop.classList.toggle('is-pin-active', idx === activeIdx);
+        });
+      } else {
+        if (pinProgressFill) pinProgressFill.style.setProperty('--pin-progress', '1');
+        if (pinStepLabel) pinStepLabel.textContent = `${pinStops.length} Pilar Kreatif`;
+        pinStops.forEach((stop) => stop.classList.add('is-pin-active'));
+      }
+    }
+  };
+
+  if (pinWrapper && pinStops.length > 0) {
+    pinStops.forEach((stop, idx) => {
+      stop.addEventListener('click', () => {
+        if (window.innerWidth <= 960 || prefersReducedMotion) return;
+        const scrollable = Math.max(0, pinWrapper.offsetHeight - window.innerHeight);
+        const targetRatio = (idx + 0.25) / pinStops.length;
+        const top = pinWrapper.getBoundingClientRect().top + window.scrollY + scrollable * targetRatio;
+        window.scrollTo({ top, behavior: 'smooth' });
+      });
+    });
+  }
+
+  let fxTicking = false;
+  const onScrollFX = () => {
+    if (fxTicking) return;
+    fxTicking = true;
+    requestAnimationFrame(() => {
+      updateScrollFX();
+      fxTicking = false;
+    });
+  };
+  window.addEventListener('scroll', onScrollFX, { passive: true });
+  window.addEventListener('resize', onScrollFX, { passive: true });
+  updateScrollFX();
 })();
