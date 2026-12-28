@@ -1381,6 +1381,15 @@ html.dark-mode .scroll-top-btn { background: linear-gradient(135deg, var(--au-gr
   background: #000;
 }
 
+.lightbox-ig {
+  width: min(100%, 440px);
+  height: min(72vh, 640px);
+  aspect-ratio: auto;
+  border: 0;
+  border-radius: 14px;
+  background: #fff;
+}
+
 .preview-dialog__footer { padding: 12px 18px; border-top: 1px solid var(--border); background: var(--surface); display: grid; gap: 10px; }
 .preview-dialog__footer p { margin: 0; font-size: 0.84rem; color: var(--text-muted); }
 .lightbox-tools { display: flex; flex-wrap: wrap; gap: 6px; }
