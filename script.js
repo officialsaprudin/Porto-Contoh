@@ -35,15 +35,15 @@
     return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
   };
 
-  // Ganti item di bawah ini dengan foto, video, atau link YouTube asli Anda.
+  // Ganti item di bawah ini dengan foto, video, atau link Instagram Reels/Post asli Anda.
   const DEFAULT_ITEMS = [
     {
       id: 'foto-1',
       category: 'foto',
       title: 'Wedding Photography: Cerita Hari Bahagia',
       meta: 'Foto · Wedding · 2026 · 1 hari shoot, 2 hari editing',
-      description: 'Dokumentasi momen emosional dan candid sepanjang acara pernikahan dengan pendekatan visual storytelling. Ganti dengan foto asli Anda.',
-      tags: ['Wedding', 'Candid', 'Storytelling'],
+      description: 'Dokumentasi momen emosional dan candid sepanjang acara pernikahan dengan pendekatan visual storytelling. Ganti dengan link post Instagram atau foto asli Anda.',
+      tags: ['Wedding', 'Candid', 'Instagram'],
       tools: ['Kamera Mirrorless', 'Lensa Fix', 'Lightroom', 'Photoshop'],
       url: makePoster('Wedding Story', 'Candid & momen emosional', '#0b2545', '#134e5e', 'CONTOH FOTO'),
       thumb: makePoster('Wedding Story', 'Candid & momen emosional', '#0b2545', '#134e5e', 'CONTOH FOTO'),
@@ -54,7 +54,7 @@
       title: 'Event & Corporate Documentation',
       meta: 'Foto · Event · 2026 · 1 hari shoot, 2 hari editing',
       description: 'Liputan resmi kegiatan acara, panggung, interaksi peserta, hingga arsip publikasi media sosial dan instansi.',
-      tags: ['Event', 'Corporate', 'Dokumentasi'],
+      tags: ['Event', 'Corporate', 'Instagram'],
       tools: ['Kamera Mirrorless', 'Flash Eksternal', 'Lightroom'],
       url: makePoster('Event & Stage', 'Liputan acara & publikasi', '#1e293b', '#334155', 'CONTOH FOTO'),
       thumb: makePoster('Event & Stage', 'Liputan acara & publikasi', '#1e293b', '#334155', 'CONTOH FOTO'),
@@ -63,63 +63,59 @@
       id: 'video-1',
       category: 'video',
       title: 'Highlight Event & Cinematic Recap',
-      meta: 'Video · YouTube Embed · 2026',
-      description: 'Video rangkuman suasana dan energi acara yang diselaraskan dengan ritme musik. Gunakan mode ?admin01 untuk menambahkan tautan YouTube asli.',
-      tags: ['Highlight', 'Event', 'YouTube'],
+      meta: 'Video · Instagram Reels · 2026',
+      description: 'Video rangkuman suasana dan energi acara. Tempel link Instagram Reels asli lewat mode ?admin01 atau di DEFAULT_ITEMS agar langsung diputar di halaman ini.',
+      tags: ['Highlight', 'Reels', 'Instagram'],
       tools: ['Kamera Video', 'Gimbal / Stabilizer', 'Premiere Pro'],
       url: '',
-      thumb: makePoster('Highlight Event', 'Masukkan link YouTube Anda', '#0f172a', '#312e81', 'CONTOH VIDEO'),
+      thumb: makePoster('Highlight Event', 'Tempel link Instagram Reels', '#0f172a', '#312e81', 'CONTOH VIDEO'),
     },
     {
       id: 'video-2',
       category: 'video',
       title: 'Video Wisuda & Angkatan Sekolah',
-      meta: 'Video · YouTube Embed · 2026',
-      description: 'Slot untuk dokumentasi wisuda, video angkatan, atau profil kegiatan sekolah yang disematkan dari kanal YouTube Anda.',
-      tags: ['Wisuda', 'Angkatan', 'Storytelling'],
+      meta: 'Video · Instagram Reels · 2026',
+      description: 'Slot untuk dokumentasi wisuda, video angkatan, atau profil kegiatan sekolah yang disematkan langsung dari Instagram.',
+      tags: ['Wisuda', 'Reels', 'Storytelling'],
       tools: ['Kamera Video', 'Audio Mic', 'CapCut / Premiere'],
       url: '',
-      thumb: makePoster('Wisuda & Angkatan', 'Dokumentasi kegiatan sekolah', '#111827', '#065f46', 'CONTOH VIDEO'),
+      thumb: makePoster('Wisuda & Angkatan', 'Dokumentasi Reels sekolah', '#111827', '#065f46', 'CONTOH VIDEO'),
     },
     {
       id: 'footage-1',
       category: 'footage',
       title: 'Footage Lanskap & B-Roll Sinematik',
-      meta: 'Footage · YouTube Ready · 2026',
-      description: 'Kumpulan footage rekaman yang dapat Anda sematkan langsung dari YouTube (format watch, youtu.be, maupun Shorts).',
-      tags: ['Footage', 'B-Roll', 'YouTube'],
+      meta: 'Footage · Instagram Reels · 2026',
+      description: 'Kumpulan footage rekaman yang diputar langsung di website ini dari link Instagram Reels / Post Anda.',
+      tags: ['Footage', 'B-Roll', 'Instagram'],
       tools: ['Kamera', 'ND Filter', 'Color Grading'],
       url: '',
-      thumb: makePoster('Footage B-Roll', 'Ambil langsung dari YouTube', '#02122F', '#1d4ed8', 'FOOTAGE YT'),
+      thumb: makePoster('Footage B-Roll', 'Embed langsung dari Instagram', '#02122F', '#1d4ed8', 'FOOTAGE IG'),
     },
     {
       id: 'footage-2',
       category: 'footage',
       title: 'Behind the Scenes & Arsip Rekaman',
-      meta: 'Footage · YouTube Ready · 2026',
-      description: 'Potongan rekaman lapangan, cek alat, dan proses kreatif di balik layar agar mudah ditonton ulang dan dibagikan.',
-      tags: ['BTS', 'Rekaman', 'Arsip'],
-      tools: ['Handheld', 'Smartphone / Kamera', 'Arsip YouTube'],
+      meta: 'Footage · Instagram Reels · 2026',
+      description: 'Potongan rekaman lapangan, cek alat, dan proses kreatif di balik layar yang disematkan langsung dari Instagram.',
+      tags: ['BTS', 'Rekaman', 'Instagram'],
+      tools: ['Handheld', 'Smartphone / Kamera', 'Instagram Reels'],
       url: '',
-      thumb: makePoster('Behind The Scenes', 'Rekaman proses kreatif', '#172554', '#0f766e', 'FOOTAGE YT'),
+      thumb: makePoster('Behind The Scenes', 'Rekaman proses kreatif', '#172554', '#0f766e', 'FOOTAGE IG'),
     },
   ];
 
-  const parseYouTubeId = (raw) => {
+  const parseInstagramEmbed = (raw) => {
     if (!raw) return '';
     try {
       const u = new URL(raw);
-      const host = u.hostname.replace(/^www\./, '');
-      if (host === 'youtu.be') {
-        const id = u.pathname.slice(1).split('/')[0];
-        return /^[a-zA-Z0-9_-]{11}$/.test(id) ? id : '';
-      }
-      if (host === 'youtube.com' || host === 'm.youtube.com' || host === 'youtube-nocookie.com') {
-        const v = u.searchParams.get('v');
-        if (v && /^[a-zA-Z0-9_-]{11}$/.test(v)) return v;
-        const m = u.pathname.match(/^\/(?:embed|shorts|live)\/([a-zA-Z0-9_-]{11})/);
-        if (m) return m[1];
-      }
+      const host = u.hostname.replace(/^(?:www\.|m\.)/, '');
+      if (host !== 'instagram.com' && host !== 'instagr.am') return '';
+      const m = u.pathname.match(/^\/(?:[A-Za-z0-9._-]+\/)?(p|reel|reels|tv)\/([A-Za-z0-9_-]+)/i);
+      if (!m) return '';
+      const rawType = m[1].toLowerCase();
+      const type = rawType === 'reels' ? 'reel' : rawType;
+      return `https://www.instagram.com/${type}/${m[2]}/embed/`;
     } catch (e) {}
     return '';
   };
@@ -389,7 +385,7 @@
   // 6. Hero Typed Text Effect
   const typedEl = document.getElementById('typedText');
   if (typedEl) {
-    const phrases = ['Wedding & Event', 'Highlight Videography', 'Footage YouTube', 'Visual Storytelling'];
+    const phrases = ['Wedding & Event', 'Highlight Videography', 'Instagram Reels', 'Visual Storytelling'];
     if (prefersReducedMotion) {
       typedEl.textContent = phrases[0];
     } else {
@@ -536,23 +532,25 @@
       });
     }
 
-    const ytId = parseYouTubeId(item.url);
+    const igEmbed = parseInstagramEmbed(item.url);
     if (previewExternal) {
       if (item.url && /^https?:\/\//i.test(item.url)) {
         previewExternal.href = item.url;
+        previewExternal.textContent = igEmbed ? 'Buka di Instagram ↗' : 'Buka Asli ↗';
         previewExternal.hidden = false;
       } else {
         previewExternal.hidden = true;
       }
     }
 
-    if (ytId) {
+    if (igEmbed) {
       const iframe = document.createElement('iframe');
-      iframe.className = 'lightbox-embed';
-      iframe.src = `https://www.youtube-nocookie.com/embed/${ytId}?rel=0`;
+      iframe.className = 'lightbox-embed lightbox-ig';
+      iframe.src = igEmbed;
       iframe.title = item.title;
-      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-      iframe.allowFullscreen = true;
+      iframe.loading = 'lazy';
+      iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      iframe.setAttribute('allowtransparency', 'true');
       lightboxStage.appendChild(iframe);
     } else if (item.category !== 'foto' && /\.(mp4|webm|ogg)(\?|$)/i.test(item.url || '') && isSafeUrl(item.url)) {
       const video = document.createElement('video');
@@ -683,7 +681,7 @@
 
       const hint = document.createElement('span');
       hint.className = 'domain-hint';
-      hint.textContent = parseYouTubeId(item.url) ? 'youtube.com' : (item.meta || '');
+      hint.textContent = parseInstagramEmbed(item.url) ? 'instagram.com' : (item.meta || '');
 
       foot.append(btn, hint);
       card.append(media, head, p, tagsWrap, foot);
@@ -698,7 +696,7 @@
       eh.textContent = 'Belum ada karya di kategori ini';
       const ep = document.createElement('p');
       ep.textContent = isAdminMode
-        ? 'Klik "+ Tambah Karya / YouTube" untuk menambahkan foto, video, atau footage baru.'
+        ? 'Klik "+ Tambah Karya Instagram" untuk menambahkan foto, video, atau footage baru.'
         : 'Silakan pilih kategori lain untuk melihat karya yang tersedia.';
       empty.append(eh, ep);
       projectsGrid.appendChild(empty);
@@ -737,11 +735,11 @@
   if (addCategory && addUrlLabel && addUrlInput) {
     const syncUrlField = () => {
       if (addCategory.value === 'foto') {
-        addUrlLabel.textContent = 'URL Gambar Foto';
-        addUrlInput.placeholder = 'https://contoh.com/foto.jpg';
+        addUrlLabel.textContent = 'Link Instagram Post (atau URL Gambar)';
+        addUrlInput.placeholder = 'https://www.instagram.com/p/...';
       } else {
-        addUrlLabel.textContent = 'Link YouTube (atau URL MP4)';
-        addUrlInput.placeholder = 'https://www.youtube.com/watch?v=...';
+        addUrlLabel.textContent = 'Link Instagram Reels / Video (atau URL MP4)';
+        addUrlInput.placeholder = 'https://www.instagram.com/reel/...';
       }
     };
     addCategory.addEventListener('change', syncUrlField);
@@ -766,7 +764,8 @@
       const category = String(fd.get('category') || 'footage');
       const title = String(fd.get('title') || '').trim();
       const url = String(fd.get('url') || '').trim();
-      const meta = String(fd.get('meta') || '').trim() || (category === 'foto' ? 'Foto' : 'YouTube');
+      const customThumb = String(fd.get('thumb') || '').trim();
+      const meta = String(fd.get('meta') || '').trim() || (category === 'foto' ? 'Foto' : 'Instagram Reels');
       const tools = String(fd.get('tools') || '')
         .split(',')
         .map((t) => t.trim())
@@ -778,15 +777,17 @@
         return;
       }
 
-      const ytId = parseYouTubeId(url);
-      if (category === 'footage' && !ytId && !/\.(mp4|webm|ogg)(\?|$)/i.test(url)) {
-        if (addFormError) addFormError.textContent = 'Untuk Footage, gunakan tautan YouTube atau file video (.mp4/.webm).';
+      const igEmbed = parseInstagramEmbed(url);
+      if (category !== 'foto' && !igEmbed && !/\.(mp4|webm|ogg)(\?|$)/i.test(url)) {
+        if (addFormError) addFormError.textContent = 'Gunakan link Instagram Reels/Post/TV atau file video (.mp4/.webm).';
         return;
       }
 
-      const thumb = ytId
-        ? `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`
-        : (category === 'foto' ? url : makePoster(title, meta, '#0b2545', '#0f766e', categoryLabel[category] || 'KARYA'));
+      const thumb = isSafeUrl(customThumb)
+        ? customThumb
+        : (category === 'foto' && !igEmbed
+          ? url
+          : makePoster(title, meta, '#0b2545', '#0f766e', igEmbed ? 'INSTAGRAM' : (categoryLabel[category] || 'KARYA')));
 
       customItems.unshift({
         id: `custom-${Date.now()}`,
@@ -794,7 +795,7 @@
         title,
         meta,
         description,
-        tags: [categoryLabel[category] || category, ytId ? 'YouTube' : 'Karya Baru'],
+        tags: [categoryLabel[category] || category, igEmbed ? 'Instagram' : 'Karya Baru'],
         tools,
         url,
         thumb,
