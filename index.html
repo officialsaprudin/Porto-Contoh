@@ -142,13 +142,13 @@
           </p>
 
           <p class="hero-lead">
-            Dokumentasi <strong>fotografi</strong>, <strong>videografi</strong>, serta kumpulan <strong>rekaman &amp; footage YouTube</strong> pilihan, mulai dari momen <em>wedding</em>, <em>event</em>, wisuda, hingga arsip visual sinematik.
+            Dokumentasi <strong>fotografi</strong>, <strong>videografi</strong>, serta kumpulan <strong>rekaman &amp; footage Instagram Reels</strong> pilihan, mulai dari momen <em>wedding</em>, <em>event</em>, wisuda, hingga arsip visual sinematik.
           </p>
 
           <div class="hero-chips">
             <span>Fotografi</span>
             <span>Videografi</span>
-            <span>Footage YouTube</span>
+            <span>Instagram Reels</span>
           </div>
 
           <div class="hero-actions">
@@ -229,8 +229,8 @@
                 <span>Merekam rangkaian visual dinamis lengkap dengan alur cerita yang rapi.</span>
               </li>
               <li>
-                <b>Arsip Footage &amp; YouTube</b>
-                <span>Menghimpun rekaman mentah maupun video jadi langsung dari kanal YouTube pilihan.</span>
+                <b>Arsip Footage &amp; Instagram Reels</b>
+                <span>Menghimpun rekaman, Reels, maupun video pilihan yang langsung diputar di halaman ini.</span>
               </li>
             </ul>
           </article>
@@ -248,7 +248,7 @@
               </div>
               <div class="stat-box">
                 <strong id="statFootage">2</strong>
-                <span>Footage YT</span>
+                <span>Footage IG</span>
               </div>
             </div>
             <blockquote class="bquote">
@@ -261,7 +261,7 @@
             <dl class="meta-list">
               <div><dt>Brand</dt><dd>Saprudin</dd></div>
               <div><dt>Fokus</dt><dd>Foto · Video · Footage</dd></div>
-              <div><dt>Sumber Video</dt><dd>YouTube &amp; Lokal</dd></div>
+              <div><dt>Sumber Video</dt><dd>Instagram &amp; Lokal</dd></div>
               <div><dt>Instagram</dt><dd>@username_instagram</dd></div>
               <div><dt>Status</dt><dd>Terbuka untuk proyek</dd></div>
             </dl>
@@ -276,7 +276,7 @@
               </div>
               <div>
                 <h4>Videografi &amp; Footage</h4>
-                <div class="chips"><span>Highlight Event</span><span>Cinematic B-Roll</span><span>Behind the Scenes</span><span>YouTube Footage</span></div>
+                <div class="chips"><span>Highlight Event</span><span>Cinematic B-Roll</span><span>Behind the Scenes</span><span>Instagram Reels</span></div>
               </div>
               <div>
                 <h4>Editing &amp; Grading</h4>
@@ -284,7 +284,7 @@
               </div>
               <div>
                 <h4>Perangkat &amp; Format</h4>
-                <div class="chips"><span>Kamera &amp; Lensa</span><span>Gimbal / Stabilizer</span><span>Lighting</span><span>Embed YouTube</span></div>
+                <div class="chips"><span>Kamera &amp; Lensa</span><span>Gimbal / Stabilizer</span><span>Lighting</span><span>Embed Instagram</span></div>
               </div>
             </div>
           </article>
@@ -349,7 +349,7 @@
           <span class="section-tag">Galeri Karya</span>
           <h2>Koleksi foto, video &amp; footage</h2>
           <p class="section-sub">
-            Pilih kategori untuk menyaring karya. Klik kartu untuk melihat foto ukuran penuh atau memutar video/footage YouTube langsung di halaman ini.
+            Pilih kategori untuk menyaring karya. Klik kartu untuk melihat foto ukuran penuh atau memutar Instagram Reels, video, dan footage langsung di halaman ini.
           </p>
         </div>
 
@@ -360,7 +360,7 @@
             <button class="filter-btn" data-filter="video" type="button" aria-pressed="false">Video (2)</button>
             <button class="filter-btn" data-filter="footage" type="button" aria-pressed="false">Footage (2)</button>
           </div>
-          <button type="button" class="btn btn-primary btn-sm" id="openAddBtn" hidden>+ Tambah Karya / YouTube</button>
+          <button type="button" class="btn btn-primary btn-sm" id="openAddBtn" hidden>+ Tambah Karya Instagram</button>
         </div>
         <p id="filter-status" class="visually-hidden" aria-live="polite"></p>
 
@@ -480,7 +480,7 @@
     <div class="preview-dialog__header">
       <div class="preview-dialog__info">
         <h2 id="add-dialog-title" class="preview-dialog__title">Tambah Karya ke Galeri</h2>
-        <span class="preview-dialog__url">Disimpan di browser ini (localStorage), cocok untuk uji cepat &amp; tautan YouTube</span>
+        <span class="preview-dialog__url">Disimpan di browser ini (localStorage), cocok untuk uji cepat &amp; link Instagram Reels/Post</span>
       </div>
       <form method="dialog">
         <button type="submit" class="btn btn-ghost btn-sm">Batal ✕</button>
@@ -490,9 +490,9 @@
       <label>
         <span>Kategori</span>
         <select name="category" id="addCategory" required>
-          <option value="footage">Footage (YouTube)</option>
-          <option value="video">Video (YouTube / MP4)</option>
-          <option value="foto">Foto (URL Gambar)</option>
+          <option value="footage">Footage (Instagram Reels / Video)</option>
+          <option value="video">Video (Instagram Reels / Video)</option>
+          <option value="foto">Foto (Instagram Post / URL Gambar)</option>
         </select>
       </label>
       <label>
@@ -500,8 +500,12 @@
         <input type="text" name="title" required placeholder="Contoh: Golden Hour Sungai Barito" />
       </label>
       <label>
-        <span id="addUrlLabel">Link YouTube</span>
-        <input type="url" name="url" id="addUrlInput" required placeholder="https://www.youtube.com/watch?v=..." />
+        <span id="addUrlLabel">Link Instagram Reels / Post</span>
+        <input type="url" name="url" id="addUrlInput" required placeholder="https://www.instagram.com/reel/..." />
+      </label>
+      <label>
+        <span>URL Cover / Thumbnail (opsional)</span>
+        <input type="url" name="thumb" id="addThumbInput" placeholder="Kosongkan untuk cover otomatis" />
       </label>
       <label>
         <span>Lokasi · Tahun · Durasi</span>
