@@ -165,31 +165,22 @@
           </p>
         </div>
 
-        <!-- Interactive Snow Globe Showcase (matches saprudin-v2) -->
+        <!-- Interactive Photo Globe Showcase (full-bleed photo inside sphere, info cleanly below) -->
         <div class="hero-visual" data-reveal="zoom">
-          <button type="button" class="snow-globe" id="snowGlobe" aria-label="Bola kristal interaktif Saprudin, klik untuk menggoyangkan salju">
-            <span class="globe-float-badge badge-top">
-              <span class="badge-dot" aria-hidden="true"></span> <span id="heroWorkCount">6 Karya</span>
-            </span>
-            <span class="globe-float-badge badge-bottom">
-              Foto · Video · Footage
-            </span>
-
+          <button type="button" class="snow-globe" id="snowGlobe" aria-label="Bola kristal foto Saprudin, klik untuk menggoyangkan salju">
             <span class="globe-body">
               <span class="globe-sphere">
                 <span class="globe-glass">
+                  <img
+                    class="globe-photo"
+                    src="assets/profile-placeholder.svg"
+                    alt="Foto profil Saprudin"
+                    width="336"
+                    height="336"
+                    fetchpriority="high"
+                  />
                   <canvas id="globeSnow" aria-hidden="true"></canvas>
-                  <span class="globe-aurora" aria-hidden="true"></span>
-                  <span class="globe-scene">
-                    <span class="globe-avatar">
-                      <span class="globe-monogram">S</span>
-                    </span>
-                    <span class="globe-name">Saprudin</span>
-                    <span class="globe-role">Fotografer &amp; Videografer</span>
-                    <span class="globe-handle">@username_instagram</span>
-                  </span>
                   <span class="globe-gloss" aria-hidden="true"></span>
-                  <span class="globe-ground" aria-hidden="true"></span>
                 </span>
               </span>
               <span class="globe-base" aria-hidden="true">
@@ -197,6 +188,19 @@
               </span>
             </span>
           </button>
+
+          <div class="globe-caption">
+            <p class="globe-caption-name">Saprudin</p>
+            <p class="globe-caption-role">Fotografer &amp; Videografer</p>
+            <p class="globe-caption-handle">@username_instagram</p>
+            <div class="globe-meta-row">
+              <span class="globe-meta-pill">
+                <span class="badge-dot" aria-hidden="true"></span>
+                <span id="heroWorkCount">6 Karya</span>
+              </span>
+              <span class="globe-meta-pill">Foto · Video · Footage</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
