@@ -967,4 +967,49 @@
   window.addEventListener('scroll', onScrollFX, { passive: true });
   window.addEventListener('resize', onScrollFX, { passive: true });
   updateScrollFX();
+
+  // 17. About Section Typewriter Title & Sequential Item Stagger
+  document.querySelectorAll('#tentang .bcard').forEach((card) => {
+    const items = card.querySelectorAll('.timeline li, .stat-box, .bquote, .meta-list > div');
+    items.forEach((el, idx) => {
+      el.style.setProperty('--item-i', String(idx));
+    });
+  });
+
+  const aboutTitle = document.getElementById('aboutTypedTitle');
+  if (aboutTitle && !prefersReducedMotion && typeof IntersectionObserver === 'function') {
+    const fullText = aboutTitle.dataset.typewriter || aboutTitle.textContent.trim();
+    let started = false;
+
+    const startTyping = () => {
+      if (started) return;
+      started = true;
+      aboutTitle.style.minHeight = `${aboutTitle.getBoundingClientRect().height}px`;
+      aboutTitle.textContent = '';
+      aboutTitle.classList.add('is-typing');
+      let i = 0;
+      const typeNext = () => {
+        i += 1;
+        aboutTitle.textContent = fullText.slice(0, i);
+        if (i < fullText.length) {
+          setTimeout(typeNext, 42);
+        } else {
+          setTimeout(() => aboutTitle.classList.remove('is-typing'), 900);
+          aboutTitle.style.minHeight = '';
+        }
+      };
+      typeNext();
+    };
+
+    const aboutObs = new IntersectionObserver(
+      (entries, obs) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          startTyping();
+          obs.disconnect();
+        }
+      },
+      { threshold: 0.3 }
+    );
+    aboutObs.observe(aboutTitle);
+  }
 })();
