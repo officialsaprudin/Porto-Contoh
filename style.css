@@ -1605,3 +1605,49 @@ html:not(.dark-mode) .ct::after {
 .journey-pin {
   transition: transform 0.32s var(--ease-out);
 }
+
+/* ===== About Section Typewriter & Sequential Item Reveal ===== */
+#aboutTypedTitle.is-typing::after {
+  content: '|';
+  display: inline-block;
+  margin-left: 3px;
+  color: #007A4D;
+  font-weight: 400;
+  animation: caretBlink 0.8s steps(1) infinite;
+}
+html.dark-mode #aboutTypedTitle.is-typing::after {
+  color: var(--au-green);
+}
+
+#tentang .bento-grid > .bcard[data-reveal] {
+  transition-delay: calc(var(--stagger-i, 0) * 200ms);
+}
+
+#tentang .timeline li,
+#tentang .stat-box,
+#tentang .bquote,
+#tentang .meta-list > div {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.48s var(--ease-out), transform 0.48s var(--ease-out);
+  transition-delay: calc(var(--item-i, 0) * 110ms);
+}
+
+#tentang .bcard.is-visible .timeline li,
+#tentang .bcard.is-visible .stat-box,
+#tentang .bcard.is-visible .bquote,
+#tentang .bcard.is-visible .meta-list > div {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #aboutTypedTitle.is-typing::after { display: none; }
+  #tentang .timeline li,
+  #tentang .stat-box,
+  #tentang .bquote,
+  #tentang .meta-list > div {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
