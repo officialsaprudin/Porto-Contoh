@@ -288,40 +288,52 @@
       </div>
     </section>
 
-    <!-- Pendekatan Section (3 pillars matching saprudin-v2) -->
-    <section id="pendekatan" class="section section-alt">
-      <div class="container">
-        <div class="section-head" data-reveal="rise">
-          <span class="section-tag">Pendekatan</span>
-          <h2>3 Pilar Proses Kreatif</h2>
-          <p class="section-sub">
-            Dari gagasan sederhana hingga karya foto, video, dan footage yang siap dinikmati di berbagai layar.
-          </p>
-        </div>
+    <!-- Pendekatan Section (Pinned scroll-linked 3 pillars) -->
+    <section id="pendekatan" class="section section-alt pin-section">
+      <div class="pin-wrapper" id="pinWrapper">
+        <div class="pin-stage" id="pinStage">
+          <div class="container">
+            <div class="pin-head">
+              <div class="section-head" data-reveal="rise">
+                <span class="section-tag">Pendekatan</span>
+                <h2>3 Pilar Proses Kreatif</h2>
+                <p class="section-sub">
+                  Dari gagasan sederhana hingga karya foto, video, dan footage yang siap dinikmati di berbagai layar.
+                </p>
+              </div>
+              <div class="pin-status" aria-live="polite">
+                <span class="pin-step-label" id="pinStepLabel">Langkah 01 / 03</span>
+                <div class="pin-progress" aria-hidden="true">
+                  <span id="pinProgressFill"></span>
+                </div>
+              </div>
+            </div>
 
-        <div class="journey-track" data-reveal="rise">
-          <div class="journey-line" aria-hidden="true"></div>
+            <div class="journey-track" id="pinTrack" data-reveal="rise">
+              <div class="journey-line" aria-hidden="true"></div>
 
-          <article class="journey-stop glass-card">
-            <div class="journey-pin" aria-hidden="true">01</div>
-            <h3>Konsep &amp; Pencarian Cahaya</h3>
-            <p>Menentukan arah visual, sudut pengambilan terbaik, serta waktu pencahayaan yang sesuai dengan karakter subjek dan lokasi.</p>
-            <span class="journey-chip">Pra-Produksi</span>
-          </article>
+              <article class="journey-stop glass-card is-pin-active" data-pin-step="0">
+                <div class="journey-pin" aria-hidden="true">01</div>
+                <h3>Konsep &amp; Pencarian Cahaya</h3>
+                <p>Menentukan arah visual, sudut pengambilan terbaik, serta waktu pencahayaan yang sesuai dengan karakter subjek dan lokasi.</p>
+                <span class="journey-chip">Pra-Produksi</span>
+              </article>
 
-          <article class="journey-stop glass-card">
-            <div class="journey-pin" aria-hidden="true">02</div>
-            <h3>Pemotretan &amp; Perekaman</h3>
-            <p>Menjaga keseimbangan komposisi foto serta kestabilan gerak kamera agar setiap potongan footage bernilai dan mudah dirangkai.</p>
-            <span class="journey-chip">Produksi Lapangan</span>
-          </article>
+              <article class="journey-stop glass-card" data-pin-step="1">
+                <div class="journey-pin" aria-hidden="true">02</div>
+                <h3>Pemotretan &amp; Perekaman</h3>
+                <p>Menjaga keseimbangan komposisi foto serta kestabilan gerak kamera agar setiap potongan footage bernilai dan mudah dirangkai.</p>
+                <span class="journey-chip">Produksi Lapangan</span>
+              </article>
 
-          <article class="journey-stop glass-card">
-            <div class="journey-pin" aria-hidden="true">03</div>
-            <h3>Kurasi &amp; Color Grading</h3>
-            <p>Menyeleksi bidikan terbaik, menyelaraskan warna, lalu menerbitkan hasil akhir dalam galeri foto maupun tautan YouTube yang rapi.</p>
-            <span class="journey-chip">Pasca-Produksi</span>
-          </article>
+              <article class="journey-stop glass-card" data-pin-step="2">
+                <div class="journey-pin" aria-hidden="true">03</div>
+                <h3>Kurasi &amp; Color Grading</h3>
+                <p>Menyeleksi bidikan terbaik, menyelaraskan warna, lalu menerbitkan hasil akhir dalam galeri foto maupun tautan YouTube yang rapi.</p>
+                <span class="journey-chip">Pasca-Produksi</span>
+              </article>
+            </div>
+          </div>
         </div>
       </div>
     </section>
